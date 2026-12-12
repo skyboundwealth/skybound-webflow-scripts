@@ -171,7 +171,7 @@ finished card. Figures are illustrative.
 **On a page that shows cards**, Page settings > Custom code > Before `</body>` tag:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/skyboundwealth/skybound-webflow-scripts@v1.1.0/dist/moneymap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/skyboundwealth/skybound-webflow-scripts@v1.0.8/dist/moneymap.min.js" defer></script>
 ```
 
 **Each card** is a Code Embed with one line. It fills the width of its parent and keeps its own
