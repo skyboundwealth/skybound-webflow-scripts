@@ -165,13 +165,13 @@ GA4 only receives these if GTM has a GA4 event tag for them.
 ## MoneyMap cards (moneymap.js)
 
 Animated MoneyMap screens as one web component. No other scripts needed. About 17 KB gzipped.
-Each card loops while it is on screen and pauses when it is not. People who turn off motion see the
+Each card loops while it is on screen and pauses when it is not, including when a tab or slider hides it. People who turn off motion see the
 finished card. Figures are illustrative.
 
 **On a page that shows cards**, Page settings > Custom code > Before `</body>` tag:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/skyboundwealth/skybound-webflow-scripts@v1.0.8/dist/moneymap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/skyboundwealth/skybound-webflow-scripts@v1.0.9/dist/moneymap.min.js" defer></script>
 ```
 
 **Each card** is a Code Embed with one line. It fills the width of its parent and keeps its own
@@ -199,6 +199,8 @@ Options:
 
 - `static`: show the finished card with no animation. `<skybound-moneymap type="report" static></skybound-moneymap>`
 - `aria-label`: replaces the built-in description that screen readers hear.
+- `resume`: when the card comes back into view, carry on from where it paused. Without it, the card starts
+  again from the beginning each time it is shown (after a scroll, or in tabs or sliders that hide it).
 
 Text uses the page's Open Sans. The cards sit inside a Shadow DOM, so site classes do not change them.
 If a page loads the script twice, the second copy does nothing.
