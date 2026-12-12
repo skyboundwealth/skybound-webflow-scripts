@@ -9,6 +9,7 @@ Scripts for the Skybound Wealth Webflow site forms. Served from this repository 
 | `src/select.js` | Designed dropdowns with search for Select fields. Fills Nationality and Country of Residence lists. Works with Finsweet filters. |
 | `src/phone.js` | Dial code with flags inside the phone field. Checks the number. Sends the full number. |
 | `src/video-unlock.js` | Soft gate for on-demand videos. On-demand page template only. |
+| `src/moneymap.js` | Animated MoneyMap cards (`<skybound-moneymap>`). Only on pages that show them. |
 
 `dist/` holds the small (minified) copies that Webflow loads. Rebuild them with `./build.sh`.
 
@@ -160,3 +161,45 @@ with `?popup=NAME`. Opens the Lumos modal `data-modal-target="exit-NAME"`.
 | `exit_popup_shown` / `exit_popup_closed` | `popup_name`, `popup_device` (desktop / mobile) |
 
 GA4 only receives these if GTM has a GA4 event tag for them.
+
+## MoneyMap cards (moneymap.js)
+
+Animated MoneyMap screens as one web component. No other scripts needed. About 17 KB gzipped.
+Each card loops while it is on screen and pauses when it is not. People who turn off motion see the
+finished card. Figures are illustrative.
+
+**On a page that shows cards**, Page settings > Custom code > Before `</body>` tag:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/skyboundwealth/skybound-webflow-scripts@v1.1.0/dist/moneymap.min.js" defer></script>
+```
+
+**Each card** is a Code Embed with one line. It fills the width of its parent and keeps its own
+shape, like an image, so set the width on the parent (for example, a div that spans 6 columns).
+
+```html
+<skybound-moneymap type="networth"></skybound-moneymap>
+```
+
+| `type` | Card |
+| --- | --- |
+| `networth` | Net worth, bars |
+| `networth-line` | Net worth, lines |
+| `cashflow` | Money in & out, bars |
+| `cashflow-line` | Money in & out, lines |
+| `builder` | Builder: withdrawal form |
+| `events` | Life events |
+| `report` | Your report |
+| `ipad` | iPad dashboard, with frame |
+| `ipad-bare` | iPad dashboard, no frame |
+| `ipad-long` | iPad dashboard, then the builder panel (Events, then Withdrawals), with frame |
+| `ipad-long-bare` | Same as `ipad-long`, no frame |
+
+Options:
+
+- `static`: show the finished card with no animation. `<skybound-moneymap type="report" static></skybound-moneymap>`
+- `aria-label`: replaces the built-in description that screen readers hear.
+
+Text uses the page's Open Sans. The cards sit inside a Shadow DOM, so site classes do not change them.
+If a page loads the script twice, the second copy does nothing.
+
