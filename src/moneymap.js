@@ -8,6 +8,8 @@
  * Attributes:
  *   type     which card to show (default: networth)
  *   static   show the finished card with no animation
+ *   resume   when the card comes back into view, carry on from where it
+ *            paused (default: start again from the beginning)
  * Each card loops while it is on screen, pauses when it is not, and shows
  * the finished card for people who turn off motion. No dependencies.
  * Figures are illustrative.
@@ -970,8 +972,20 @@ class SkyboundMoneyMap extends HTMLElement {
 
   _observe() {
     if (this._still || this._io) return;
+    // Plays while on screen. When the card comes back after being hidden
+    // (scrolled away, or in a tab or slider that hid it), it starts again
+    // from the beginning, unless it has the "resume" attribute.
     this._io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? this.play() : this.pause()));
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          if (this._hidden && !this.hasAttribute("resume")) this.restart();
+          this._hidden = false;
+          this.play();
+        } else {
+          this._hidden = true;
+          this.pause();
+        }
+      });
     }, { threshold: 0.25 });
     this._io.observe(this);
   }
@@ -994,6 +1008,14 @@ class SkyboundMoneyMap extends HTMLElement {
   }
 
   pause() { this._running = false; }
+
+  // Back to the first frame.
+  restart() {
+    if (!this._scene) return;
+    this._t = 0;
+    if (this._scene.onLoopStart) this._scene.onLoopStart();
+    this._draw(0);
+  }
 
   // Jump to a moment, in seconds. Handy for testing or for a fixed still.
   seek(t) { if (this._scene) { this._t = t; this._draw(t); } }
