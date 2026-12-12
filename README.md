@@ -10,6 +10,7 @@ Scripts for the Skybound Wealth Webflow site forms. Served from this repository 
 | `src/phone.js` | Dial code with flags inside the phone field. Checks the number. Sends the full number. |
 | `src/video-unlock.js` | Soft gate for on-demand videos. On-demand page template only. |
 | `src/moneymap.js` | Animated MoneyMap cards (`<skybound-moneymap>`). Only on pages that show them. |
+| `src/team-cards.js` | "Meet our people" adviser photo cards: shuffles the photos and swaps photo and blank cards with a circle reveal. Home page only. The layout CSS lives in a Code Embed in the section. |
 
 `dist/` holds the small (minified) copies that Webflow loads. Rebuild them with `./build.sh`.
 
@@ -21,6 +22,17 @@ Copy `footer-snippet.html` into **Webflow > Site settings > Custom code > Footer
 after Consent Pro. Set `workerUrl` and `turnstileSiteKey`.
 
 Order matters: `form.js`, then `select.js`, then `phone.js`.
+
+**Adviser photo cards (home page only):** add this to the page's
+**Page settings > Custom code > Before `</body>` tag**. Do not put it in a Code Embed:
+the Designer runs embed scripts on the canvas, and this script changes the Collection List.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/skyboundwealth/skybound-webflow-scripts@v1.0.10/src/team-cards.min.js" defer></script>
+```
+
+It needs `.team_cards_visual_wrap` > Collection List `.team_cards_visual_list` > items `.team_cards_item`,
+each with `.team_cards_face` > image `.team_cards_img`.
 
 ## Webflow attributes
 
